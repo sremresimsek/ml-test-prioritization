@@ -1,0 +1,9 @@
+Model,Baseline,Wins,Losses,Ties,Mean Difference (pp),Median Difference (pp)
+Logistic Regression,Last Failure First,9,3,42,7.823944392571843,0.0
+Logistic Regression,Historical Failure Rate,11,7,36,0.9897940657744577,0.0
+Random Forest,Last Failure First,12,3,39,12.87380693017948,0.0
+Random Forest,Historical Failure Rate,9,4,41,6.039656603382094,0.0
+XGBoost,Last Failure First,8,5,41,4.315800394231767,0.0
+XGBoost,Historical Failure Rate,10,9,35,-2.518349932565619,0.0
+LightGBM,Last Failure First,7,5,42,5.928000829961614,0.0
+LightGBM,Historical Failure Rate,10,8,36,-0.9061494968357715,0.0

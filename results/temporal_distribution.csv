@@ -1,0 +1,4 @@
+Dataset,Total Tests,Successful Tests,Failed Tests,Failure Rate,Total Cycles,Cycles With Failures,Cycles Without Failures
+Train,12606,10848,1758,0.13945740123750594,211,126,85
+Validation,4751,3507,1244,0.261839612713113,70,68,2
+Test,4903,4637,266,0.05425249847032429,71,54,17
