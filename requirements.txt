@@ -1,0 +1,8 @@
+# Frozen experiment versions recorded in the Day 9 notebook.
+xgboost==3.4.1
+scikit-learn==1.7.0
+# Verify these ranges with the local environment before public deployment.
+streamlit>=1.40,<2
+pandas>=2.2,<3
+numpy>=1.26,<3
+joblib>=1.4,<2
