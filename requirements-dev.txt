@@ -1,0 +1,7 @@
+# Optional research and test environment; application-only users need requirements.txt.
+-r requirements.txt
+lightgbm==4.7.0
+matplotlib
+seaborn
+pytest
+jupyterlab

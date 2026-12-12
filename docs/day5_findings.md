@@ -50,12 +50,12 @@ Projenin zamansal yapısı nedeniyle rastgele train-test split yerine tur bazlı
 
 Benzersiz `Cycle` değerleri sıralanarak yaklaşık %60 eğitim, %20 doğrulama ve %20 test olacak şekilde üç bölüme ayrıldı.
 
-| Veri bölümü | Tur aralığı | Tur sayısı | Oran |
-|---|---|---:|---:|
-| Train | 1–211 | 211 | %59,94 |
-| Validation | 212–281 | 70 | %19,89 |
-| Test | 282–352 | 71 | %20,17 |
-| Toplam | 1–352 | 352 | %100 |
+| Veri bölümü | Tur aralığı | Tur sayısı | Oran | Tahmin örneği |
+|---|---|---:|---:|---:|
+| Train | 1–211 | 211 | %59,94 | 12.606 |
+| Validation | 212–281 | 70 | %19,89 | 4.751 |
+| Test | 282–352 | 71 | %20,17 | 4.903 |
+| Toplam | 1–352 | 352 | %100 | 22.260 |
 
 Bu yöntemle aynı tur içerisindeki testlerin farklı veri bölümlerine dağılması ve gelecekteki turların eğitim verisine dahil edilmesi önlenmektedir.
 
@@ -85,7 +85,7 @@ Rastgelelikten kaynaklanan performans değişimini gözlemlemek için beş farkl
 
 `42, 43, 44, 45, 46`
 
-Her seed için Recall@20% hesaplanarak sonuçların ortalaması ve standart sapması elde edilecek şekilde deney altyapısı oluşturuldu.
+Her seed için Recall@20% hesaplanarak sonuçların ortalaması ve standart sapması elde edildi.
 
 ### 6.2. Last Failure First
 
@@ -128,39 +128,50 @@ Fonksiyon her tur için aşağıdaki bilgileri hesaplamaktadır:
 | `detected_failures` | İlk %20'de tespit edilen başarısızlık sayısı |
 | `recall_at_20` | Başarısızlık yakalama oranı |
 
-Başarısızlık içermeyen turlar, metrik tanımsız olduğu için ortalama hesaplamasına dahil edilmedi. Bu turların sayısı ayrı olarak raporlanacak şekilde değerlendirme süreci düzenlendi.
+Başarısızlık içermeyen turlar, metrik tanımsız olduğu için ortalama hesaplamasına dahil edilmedi. Bu turların sayısı ayrı olarak raporlandı.
 
 Genel performans, başarısızlık içeren turların Recall@20% değerlerinin aritmetik ortalaması üzerinden hesaplanmaktadır.
 
 ## 8. Baseline karşılaştırması
 
-Üç baseline yöntemi için validation veri bölümü üzerinde ortak değerlendirme yaklaşımı belirlendi.
+Üç baseline yöntemi validation veri bölümü üzerinde ortak değerlendirme yaklaşımıyla karşılaştırıldı.
 
-| Yöntem | Değerlendirme metriği |
-|---|---|
-| Random Prioritization | Beş seed üzerinden ortalama Recall@20% |
-| Last Failure First | Ortalama Recall@20% |
-| Historical Failure Rate | Ortalama Recall@20% |
+| Yöntem | Macro Recall@20% |
+|---|---:|
+| Last Failure First | 0.591151 |
+| Historical Failure Rate | 0.439211 |
+| Random Prioritization (5 seed ortalaması) | 0.211902 |
 
-Baseline sonuçlarının karşılaştırılması için bir performans tablosu ve yatay çubuk grafik hazırlandı.
+Random baseline için seed bazında sonuçlar:
 
-Kesin deney sonuçları notebook çıktılarının doğrulanmasının ardından bu bölüme eklenecektir.
+| Seed | Macro Recall@20% |
+|---:|---:|
+| 42 | 0.212202 |
+| 43 | 0.180751 |
+| 44 | 0.199150 |
+| 45 | 0.223696 |
+| 46 | 0.243712 |
 
-Nihai test veri bölümü baseline geliştirme ve yöntem seçimi amacıyla kullanılmadı.
+Beş sonucun ortalaması 0.211902, `np.std()` ile hesaplanan standart sapması 0.021373'tür.
+
+Validation dönemindeki 70 turun 68'i başarısızlık içerdiği için değerlendirmeye alındı. Başarısızlık içermeyen iki tur Macro Recall hesabı dışında bırakıldı.
+
+Last Failure First, validation döneminde en güçlü baseline oldu. Sonuçlar tablo ve yatay çubuk grafik ile gösterildi. Nihai test veri bölümü baseline geliştirme ve yöntem seçimi amacıyla kullanılmadı.
 
 ## 9. Doğrulama
 
-Veri bölme ve baseline değerlendirme süreçleri için aşağıdaki doğrulama kriterleri belirlendi:
+Notebook içerisinde aşağıdaki kontroller gerçekleştirildi:
 
 - Veri bölümleri arasında ortak test turu bulunmaması.
 - Toplam 22.260 tahmin örneğinin korunması.
-- Her model girdisinin dokuz özellik içermesi.
+- Her model girdisinin dokuz özellik içermesi (kayıtlı boyut çıktıları).
 - Baseline yöntemlerinde testlerin kaybolmaması veya çoğaltılmaması.
-- Bütün Recall@20% değerlerinin 0 ile 1 arasında bulunması.
+- Bütün yöntemlerin ortalama Recall@20% değerlerinin 0 ile 1 arasında bulunması.
 - Baseline yöntemlerinin aynı başarısızlık içeren turlar üzerinden değerlendirilmesi.
 - Random baseline için beş farklı seed kullanılması.
+- Örnek veri üzerinde Recall hesaplamasının ve başarısızlıksız turun dışlanmasının doğrulanması.
 
-Gerçekleşen doğrulama sonuçları notebook çıktıları üzerinden kesinleştirilecektir.
+Notebook'un kayıtlı çıktılarında kontroller hata üretmeden tamamlandı. Bu bölüm, 15. gün dokümantasyon kontrolünde mevcut notebook çıktılarıyla güncellendi; yeni deney gerçekleştirilmedi.
 
 ## 10. Gün sonu değerlendirmesi
 
