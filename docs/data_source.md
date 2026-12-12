@@ -5,19 +5,29 @@
 - Veri seti: ABB Paint Control (Adaptive Test Case Selection / ATCS)
 - Veri sağlayıcısı: ABB Robotics Norway (depo açıklamasına göre)
 - Erişilen kopya: https://github.com/yourkevin/atcs-data
-- CSV: https://github.com/yourkevin/atcs-data/blob/master/paintcontrol.csv
+- Sabit kaynak commit: `958a7b0a5b50f2ded58c97a7ccf705ee25cd8f6a`
+- CSV: https://github.com/yourkevin/atcs-data/blob/958a7b0a5b50f2ded58c97a7ccf705ee25cd8f6a/paintcontrol.csv
 - Kaynak lisansı: Depoda MIT lisansı belirtilmektedir ([LICENSE](https://github.com/yourkevin/atcs-data/blob/master/LICENSE)). Veriyi yeniden dağıtmadan önce kapsamı kontrol edilmelidir.
 - Yerel dosya: `data/raw/paintcontrol.csv`
 - İndirme / ilk inceleme günü: 28 Kasım 2026 (proje çalışma kaydına göre)
 - Ayırıcı: `;`
-- Dosya boyutu, SHA-256 ve kaynak commit: henüz yerel olarak kaydedilmedi.
+- Dosya boyutu: 13.631.061 bayt
+- Yerel SHA-256: `cdf4c0c2bca580acaf7981f2608258cdf480ca821c88aa2eca6c2333c5c6b11a`
+- Git blob SHA-1: `9b59ce8e814b05b7260c14be508e6d83946f5557`
 
-Ham CSV değiştirilmeden saklanır. Dönüştürülen veriler ayrı üretilir. Yerel dosya kimliğini kaydetmek için proje kökünde PowerShell ile:
+## Dosya kimliği doğrulaması
+
+12 Aralık 2026 tarihinde yerel dosya boyutu ve Git blob SHA-1 değeri, sabit kaynak commit'in GitHub tree kaydındaki değerlerle karşılaştırıldı. Her iki değer de eşleşti. Yerel SHA-256 ayrıca kaydedildi. Doğrudan HTTP indirme denemesi DNS/ad çözümleme hatası nedeniyle tamamlanamadığından kaynak dosyanın SHA-256 değeri bağımsız olarak hesaplanmadı. Eşleşme, boyut ve Git blob kimliği üzerinden doğrulandı.
+
+Ham CSV değiştirilmeden saklanır. Dönüştürülen veriler ayrı üretilir. Yerel dosya kimliğini yeniden kontrol etmek için proje kökünde PowerShell ile:
 
 ```powershell
 (Get-Item .\data\raw\paintcontrol.csv).Length
 Get-FileHash .\data\raw\paintcontrol.csv -Algorithm SHA256
+git hash-object --no-filters data/raw/paintcontrol.csv
 ```
+
+Git blob SHA-1, dosyanın Git nesne başlığıyla birlikte hesaplanan kimliğidir; ham dosyanın SHA-1 veya SHA-256 özetiyle aynı kavram değildir.
 
 ## Veri sözlüğü
 
@@ -41,4 +51,4 @@ Notebook (`notebooks/01_data_understanding.ipynb`) kayıtlı çıktıları: 25.5
 
 Spieker et al., *Reinforcement Learning for Automatic Test Case Prioritization and Selection in Continuous Integration*, ISSTA 2017. https://arxiv.org/abs/1811.04122
 
-Kaynak bilgileri depo README'si ve yerel notebook'un kayıtlı çıktılarından derlenmiştir. Ham dosya bu dokümantasyon hazırlanırken bağımsız olarak yeniden çalıştırılmamıştır.
+Kaynak bilgileri depo README'si, yerel notebook'un kayıtlı çıktıları, sabit kaynak revizyonunun GitHub tree kaydı ve 20. gün yerel dosya kimliği kontrollerinden derlenmiştir. Bu güncellemede tüm EDA notebook'u yeniden çalıştırılmamıştır.
