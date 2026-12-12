@@ -8,6 +8,14 @@ The project investigates whether learned failure-risk rankings provide a meaning
 
 **Key finding:** Random Forest achieved 84.78% test Macro Recall@20%, versus 78.74% for the strongest historical rule. The difference was statistically inconclusive in the exploratory bootstrap analysis. The application preserves the validation-selected XGBoost model and exposes the two historical rules as alternatives.
 
+## Live demo
+
+[![Open in Streamlit](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://ci-test-prioritization.streamlit.app)
+
+**[Launch the application](https://ci-test-prioritization.streamlit.app)** — no local installation required.
+
+The demo is hosted on Streamlit Community Cloud. Start with Quick demo and select ABB Paint Control (cycle 282) → Compare All Methods to explore the frozen model and historical baselines. The app may need to wake up after inactivity, and the first model run may take longer than cached runs. Use public or synthetic data only; this public research demo is not intended for confidential CI logs or production workloads.
+
 ## Quick start
 
 Python 3.12 is the development environment. Run the following from the repository root (Windows PowerShell):
@@ -20,7 +28,7 @@ python -m venv .venv
 .\.venv\Scripts\python.exe -m streamlit run app.py
 ```
 
-Open the local URL printed by Streamlit (normally `http://localhost:8501`). Repository access is required while it is private. On Linux/macOS, use `python3 -m venv .venv` and `.venv/bin/python` instead of the Windows interpreter path.
+Open the local URL printed by Streamlit (normally `http://localhost:8501`). On Linux/macOS, use `python3 -m venv .venv` and `.venv/bin/python` instead of the Windows interpreter path.
 
 No API key or GPU is required. Start with **Workbench → Quick demo → Offline synthetic example → Compare Both Baselines** to try the workflow without downloading the ABB dataset. For the industrial example, select ABB Paint Control (cycle 282) and Compare All Methods. The app uses a local ABB CSV if present; otherwise it fetches a fixed upstream revision. The XGBoost model is prepared in memory only when needed, and its validation metrics must match the frozen experiment before inference is allowed. The first run may take longer than subsequent cached runs.
 
